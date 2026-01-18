@@ -1,5 +1,5 @@
 .main-container{
-    width: 70%;
+    width: 74%;
     background-color: azure;
     border-radius: 5px;
     justify-self: center;
@@ -13,5 +13,6 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    gap: 1rem;
 }
 
