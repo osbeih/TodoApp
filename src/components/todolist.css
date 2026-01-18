@@ -1,0 +1,17 @@
+.main-container{
+    width: 70%;
+    background-color: azure;
+    border-radius: 5px;
+    justify-self: center;
+    padding: 10px;
+    margin: 20px;
+}
+
+.main-container h1{}
+
+.todos-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
