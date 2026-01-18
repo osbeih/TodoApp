@@ -17,7 +17,7 @@ export default function TodoList() {
           <AddIcon style={{color:""}}/>
         </Button>
         <ButtonGroup
-          style={{ direction: "ltr"}}
+          style={{ direction: "ltr", marginLeft:"50px"}}
           variant="contained"
           aria-label="Basic button group"
         >

@@ -15,14 +15,14 @@ export default function Todo() {
           <p>تفاصيل المهمة</p>
         </div>
         <div>
-          <IconButton aria-label="delete">
-            <CheckIcon />
+          <IconButton className="icon-button"  aria-label="delete">
+            <CheckIcon className="check-icon"/>
           </IconButton>
-          <IconButton aria-label="delete">
-            <EditIcon  />
+          <IconButton className="icon-button" aria-label="delete">
+            <EditIcon  className="edit-icon"/>
           </IconButton>
-          <IconButton aria-label="delete">
-            <DeleteIcon />
+          <IconButton className="icon-button" aria-label="delete">
+            <DeleteIcon className="delete-icon"/>
           </IconButton>
         </div>
       </div>

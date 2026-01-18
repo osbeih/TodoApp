@@ -1,9 +1,28 @@
-.todo-container{
-    background-color: teal;
-    display: grid;
-    gap: 2rem;
-    padding: 5px;
-    border-radius: 15px;
-    margin: 5px;
-    margin-top: 10px;
+.todo-container {
+  background-color: teal;
+  display: grid;
+  gap: 2rem;
+  padding: 5px;
+  border-radius: 15px;
+  margin: 5px;
+  margin-top: 10px;
+}
+
+.icon-button {
+  background-color: white !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 4px !important;
+}
+
+.delete-icon{
+    color: brown;
+}
+
+.check-icon{
+    color: green;
+}
+
+.edit-icon{
+    color: blue;
 }
