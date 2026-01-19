@@ -140,9 +140,7 @@ export default function TodoList() {
             </div>
           </DialogContent>
           <DialogActions>
-            <Button  onClick={handleClose}>
-              الغاء
-            </Button>
+            <Button onClick={handleClose}>الغاء</Button>
             <Button
               onClick={() => {
                 handleAddTodo();
