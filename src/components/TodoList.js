@@ -4,6 +4,8 @@ import { TodosContext } from "../contexts/todosContext";
 // import components
 import Todo from "./Todo";
 
+import { useContext, useState, useEffect } from "react";
+
 import { v4 as uuidv7 } from "uuid";
 
 //mui import
@@ -16,17 +18,45 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
-import { useContext, useState } from "react";
+import ToggleButton from "@mui/material/ToggleButton";
+import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 
 export default function TodoList() {
-  const {todos, setTodos} = useContext(TodosContext);
+  const { todos, setTodos } = useContext(TodosContext);
   const [newTodoInputs, setNewTodoInputs] = useState({
     title: "",
     details: "",
   });
   const [openAddDialog, setOpenAddDialog] = useState(false);
 
- 
+  const [displayTodos, setDisplayTodos] = useState("all");
+
+  const comletedTodos = todos.filter((t) => {
+    return t.isCompleted;
+  });
+
+  const nonComletedTodos = todos.filter((t) => {
+    return !t.isCompleted;
+  });
+
+  let todosToBeRendeer;
+
+  if (displayTodos == "completed") {
+    todosToBeRendeer = comletedTodos;
+  } else if (displayTodos == "non_completed") {
+    todosToBeRendeer = nonComletedTodos;
+  } else {
+    todosToBeRendeer = todos;
+  }
+
+  const todosList = todosToBeRendeer.map((t) => {
+    return <Todo key={t.id} todo={t} />;
+  });
+
+  function changeDisplay(e) {
+    setDisplayTodos(e.target.value);
+  }
+
   function handleAddTodo() {
     //create object to new Todo
     const newTodo = {
@@ -35,7 +65,9 @@ export default function TodoList() {
       details: newTodoInputs.details,
       isCompleted: false,
     };
-    setTodos([...todos, newTodo]);
+    const updtedTodos = [...todos, newTodo];
+    setTodos(updtedTodos);
+    localStorage.setItem("todos", JSON.stringify(updtedTodos));
     setOpenAddDialog(false);
     setNewTodoInputs({ title: "", details: "" });
   }
@@ -50,9 +82,10 @@ export default function TodoList() {
     setOpenAddDialog(false);
   }
 
-  const todosList = todos.map((t) => {
-    return <Todo key={t.id} todo={t}  />;
-  });
+  useEffect(() => {
+    const storageTodos = JSON.parse(localStorage.getItem("todos"));
+    setTodos(storageTodos);
+  }, []);
 
   return (
     <main>
@@ -107,26 +140,33 @@ export default function TodoList() {
             </div>
           </DialogContent>
           <DialogActions>
-            <Button onClick={handleClose}>الغاء</Button>
+            <Button  onClick={handleClose}>
+              الغاء
+            </Button>
             <Button
               onClick={() => {
                 handleAddTodo();
               }}
+              disabled={newTodoInputs.title.length == 0}
             >
               اضافة المهمة
             </Button>
           </DialogActions>
         </Dialog>
         {/*----- Add todo dialog ----*/}
-        <ButtonGroup
-          style={{ direction: "ltr", marginLeft: "50px" }}
-          variant="contained"
-          aria-label="Basic button group"
+        <ToggleButtonGroup
+          color="primary"
+          exclusive
+          aria-label="Platform"
+          dir="ltr"
+          style={{ marginLeft: "50px" }}
+          value={displayTodos}
+          onChange={changeDisplay}
         >
-          <Button>غير منجر</Button>
-          <Button>منجر</Button>
-          <Button>الكل</Button>
-        </ButtonGroup>
+          <ToggleButton value="non_completed">غير منجز</ToggleButton>
+          <ToggleButton value="completed">منجز</ToggleButton>
+          <ToggleButton value="all">الكل</ToggleButton>
+        </ToggleButtonGroup>
         <div className="todos-container">{todosList}</div>
       </div>
     </main>

@@ -12,19 +12,7 @@ const initialTodos = [
     title: "عنوان المهمة",
     details: "التفاصيل",
     isCompleted: false,
-  },
-  {
-    id: uuidv7(),
-    title: "عنوان المهمة",
-    details: "التفاصيل",
-    isCompleted: false,
-  },
-  {
-    id: uuidv7(),
-    title: "عنوان المهمة",
-    details: "hghghgh",
-    isCompleted: false,
-  },
+  }
 ];
 function App() {
   const [todos, setTodos] = useState(initialTodos);

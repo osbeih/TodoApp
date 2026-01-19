@@ -1,18 +1,20 @@
-.main-container{
-    width: 74%;
-    background-color: azure;
-    border-radius: 5px;
-    justify-self: center;
-    padding: 10px;
-    margin: 20px;
+.main-container {
+  width: 74%;
+  background-color: azure;
+  border-radius: 5px;
+  justify-self: center;
+  padding: 10px;
+  margin-top: 50px;
 }
 
-.main-container h1{}
-
-.todos-container{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
+.main-container h1 {
 }
 
+.todos-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  max-height: 70vh;
+  overflow-y: scroll;
+}
